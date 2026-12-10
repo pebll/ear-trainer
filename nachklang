@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Starts Nachklang: builds if needed, serves it on port 5180 and opens the browser.
+set -euo pipefail
+cd "$(dirname "$(readlink -f "$0" 2>/dev/null || echo "$0")")"
+
+PORT=5180
+URL="http://localhost:$PORT/"
+
+if [ ! -d node_modules ]; then
+  echo "Installing dependencies…"
+  npm install --no-fund --no-audit
+fi
+
+# Rebuild when anything in the source is newer than the build.
+if [ ! -f dist/index.html ] || [ -n "$(find src public index.html vite.config.ts package.json -newer dist/index.html -print -quit)" ]; then
+  echo "Building…"
+  npm run build --silent
+fi
+
+open_browser() {
+  for i in $(seq 1 50); do
+    if curl -s -o /dev/null "$URL" 2>/dev/null; then break; fi
+    sleep 0.1
+  done
+  if command -v xdg-open >/dev/null; then xdg-open "$URL" >/dev/null 2>&1 &
+  elif command -v open >/dev/null; then open "$URL"
+  elif command -v start >/dev/null; then start "$URL"
+  else echo "Open $URL in your browser."; fi
+}
+
+if curl -s -o /dev/null "$URL" 2>/dev/null; then
+  echo "Nachklang is already running at $URL"
+  open_browser
+  exit 0
+fi
+
+echo "Nachklang at $URL  (Ctrl+C to stop)"
+open_browser &
+exec npx vite preview --port "$PORT" --strictPort
