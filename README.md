@@ -17,7 +17,7 @@ For development: `npm run dev` (also port 5180). Tests: `npm test`.
 | Where | Keys |
 |---|---|
 | Neck | `←` `→` or `1`–`9` pick a fret · `Enter` play set · `G` gig · `C` capo · `E` ear |
-| Practice | `R` replay · `Space` I'm ready (phrases) · `A` show answer · `Enter` next · `Esc` back |
+| Practice | `Space` (or `R`) replay · `Enter` I'm ready (phrases) or next round · `A` show answer · `Esc` back |
 | Set finished | `Enter` next fret · `R` again · `Esc` neck |
 
 ## The microphone test (milestone 0)

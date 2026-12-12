@@ -60,7 +60,7 @@ async function main() {
   assert((await page.locator('.v-octave').count()) > 0, 'right note, wrong octave shows ~');
   await waitPhase(['LISTENING']);
   // Replay with R.
-  await page.keyboard.press('r');
+  await page.keyboard.press(' ');
   await waitPhase(['PLAYING']);
   await waitPhase(['LISTENING']);
   await play([n.target[0], n.target[0]], 700);
@@ -110,7 +110,7 @@ async function main() {
   n = await waitPhase(['LISTENING'], 20000);
   assert(n.kind === 'phrase' && n.target.length >= 5, `fret 11 phrase ${n.target}`);
   // Missing note: count message, no mistake.
-  await page.keyboard.press(' ');
+  await page.keyboard.press('Enter');
   await waitPhase(['ARMED']);
   await play(n.target.slice(0, -1), 650);
   await page.getByText(/Heard \d notes, expected \d/).waitFor({ timeout: 6000 });
@@ -118,7 +118,7 @@ async function main() {
   await page.screenshot({ path: `${shots}/phrase-count-1280.png` });
   // One wrong note: one X, the rest ✓.
   await waitPhase(['LISTENING']);
-  await page.keyboard.press(' ');
+  await page.keyboard.press('Enter');
   await waitPhase(['ARMED']);
   const wrong = [...n.target];
   wrong[2] = wrong[2] + (wrong[2] < 70 ? 1 : -1);
@@ -129,7 +129,7 @@ async function main() {
   log('phrase verdicts', verdicts.join(' '));
   assert(verdicts.filter((v) => v.startsWith('X')).length === 1 && verdicts.filter((v) => v === '✓').length === n.target.length - 1, 'one verdict per note');
   await waitPhase(['LISTENING']);
-  await page.keyboard.press(' ');
+  await page.keyboard.press('Enter');
   await play(n.target, 650);
   await waitPhase(['SOLVED'], 6000);
   log('phrase solved');

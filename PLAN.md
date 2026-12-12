@@ -187,7 +187,7 @@ Ear map on top. Below it: accuracy per week (line), accuracy per note and interv
 
 ### Keys
 
-`R` replay · `Space` ready (phrases) · `A` show answer (once available) · `Enter` next · `Esc` back
+`Space` (or `R`) replay · `Enter` ready (phrases) or next · `A` show answer (once available) · `Esc` back
 
 ---
 

@@ -225,12 +225,12 @@ export function Practice({ fret, gig, settings, rounds, onRound, onSettings, onD
     const onKey = (e: KeyboardEvent) => {
       if (e.repeat) return;
       const k = e.key.toLowerCase();
-      if (k === 'r') replay();
-      else if (k === ' ') armIt();
+      if (k === ' ' || k === 'r') replay();
       else if (k === 'a') reveal();
       else if (k === 'enter') {
         if (isOver(rsRef.current)) next();
-        else skipRevealed();
+        else if (rsRef.current.revealed) skipRevealed();
+        else armIt();
       } else if (k === 'escape') onExit();
       else return;
       e.preventDefault();
@@ -356,7 +356,7 @@ export function Practice({ fret, gig, settings, rounds, onRound, onSettings, onD
         </div>
         <div className="practice-bottom">
           <button className="btn" onClick={replay} disabled={isOver(rs)}>
-            <kbd>R</kbd> Replay
+            <kbd>Space</kbd> Replay
           </button>
           {canReveal(rs) && (
             <button className="btn" onClick={reveal}>
@@ -378,7 +378,7 @@ export function Practice({ fret, gig, settings, rounds, onRound, onSettings, onD
                 <input type="checkbox" checked={settings.slow} onChange={(e) => onSettings({ slow: e.target.checked })} /> slow
               </label>
               <button className="btn primary" onClick={armIt} disabled={rs.phase === 'PLAYING' || isOver(rs)}>
-                <kbd>Space</kbd> I'm ready
+                <kbd>⏎</kbd> I'm ready
               </button>
             </>
           )}
